@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shubham Plumbing Services | Reliable & Professional Plumber</title>
+    <style>
+        /* --- BRIGHT & CALM COLOR PALETTE --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0284C7;       /* Calm Sky Blue */
+            --secondary: #0D9488;     /* Clean Mint/Teal */
+            --bg-light: #F0FDF4;      /* Soft Light Mint Tint */
+            --bg-white: #FFFFFF;
+            --text-dark: #1E293B;     /* Slate Dark for readability */
+            --text-muted: #64748B;
+            --accent: #F59E0B;        /* Soft Warm Gold for Stars */
+        }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background-color: var(--primary);
+            color: var(--bg-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+        }
+
+        .cta-btn:hover {
+            background-color: #0369A1;
+            transform: translateY(-1px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #E0F2FE 0%, #F0FDFA 100%);
+            padding: 6rem 5% 4rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            min-height: 75vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #0F172A;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            padding: 6rem 5%;
+            background-color: var(--bg-white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #0F172A;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 4rem;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #F1F5F9;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 1.5rem;
+        }
+
+        .service-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            color: #0F172A;
+        }
+
+        .service-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews {
+            padding: 6rem 5%;
+            background-color: var(--bg-light);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background-color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stars {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .review-text {
+            font-size: 1rem;
+            color: #334155;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: #0F172A;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .review-author::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0F172A;
+            color: #94A3B8;
+            padding: 4rem 5% 2rem 5%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--bg-white);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span {
+            color: var(--primary);
+        }
+
+        .footer-info {
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-credit {
+            border-top: 1px solid #334155;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 4rem;
+            }
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+            .hero-content {
+                max-width: 100%;
+            }
+            nav {
+                display: none; /* Keeps layout clean on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="logo">SHUBHAM<span>PLUMBING</span></div>
+        <nav>
+            <a href="#services">Our Services</a>
+            <a href="#reviews">Testimonials</a>
+            <a href="tel:+910000000000" class="cta-btn">Call Now</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Professional Plumbing Solutions, <span>Done Right.</span></h1>
+            <p>From minor leak repairs to complex pipeline installations, Shubham Plumbing Services provides clean, prompt, and hassle-free solutions to keep your home running smoothly.</p>
+            <a href="tel:+910000000000" class="cta-btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">Book a Plumber</a>
+        </div>
+        <div class="hero-image">
+            <!-- Hero Stock Image: Clean modern bathroom/plumbing work -->
+            <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" alt="Professional Plumbing Solutions">
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Specialized Services</h2>
+        <p class="section-subtitle">Transparent pricing and reliable service for all residential and commercial needs.</p>
+        
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=600&q=80" alt="Leak Repair" class="service-img">
+                <div class="service-info">
+                    <h3>Leak & Pipe Repair</h3>
+                    <p>Accurate detection and repair of hidden water leaks, cracked joints, and burst pipes to save your home from water damage.</p>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=600&q=80" alt="Drain Cleaning" class="service-img">
+                <div class="service-info">
+                    <h3>Drain & Clog Clearing</h3>
+                    <p>Advanced clearing methods for stubborn blockages in kitchen sinks, bathrooms, and main sewer lines for seamless flow.</p>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1542013936693-8848e57423e1?auto=format&fit=crop&w=600&q=80" alt="Fixtures Installation" class="service-img">
+                <div class="service-info">
+                    <h3>Fixtures & Bath Fittings</h3>
+                    <p>Premium installation of premium faucets, sinks, showers, and modern toilet commodes with an immaculate, leak-free finish.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Proudly maintaining a 5.0-star rating for quality and reliability.</p>
+        
+        <div class="reviews-grid">
+            <!-- Review 1 -->
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Shubham arrived exactly on time to fix a persistent bathroom blockage. The work was very tidy, efficient, and reasonably priced. Highly recommend his services!"</p>
+                </div>
+                <div class="review-author">Rahul Verma</div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"We called them for installing new kitchen fittings. The finish is beautiful and completely clean. Very professional approach and transparent behavior."</p>
+                </div>
+                <div class="review-author">Priya Sharma</div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Excellent experience. Had an emergency pipe burst at night, and they responded immediately to fix it. Truly a lifesaver service."</p>
+                </div>
+                <div class="review-author">Amit K.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">SHUBHAM<span>PLUMBING</span></div>
+        <p class="footer-info">Based out of Mohan Nagar, MIDC, Chinchwad, Pune, Maharashtra 411019</p>
+        <div class="footer-credit">
+            <p>&copy; 2026 Shubham Plumbing Services. Keeping your home clean and calm.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
